@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gender Equality Vocabulary Game</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Comic Sans MS,sans-serif;
+    background:linear-gradient(135deg,#ffe0f7,#d9f8ff,#fff6c7);
+    min-height:100vh;
+    text-align:center;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:30px;
+}
+
+h1{
+    color:#ff4fa3;
+    font-size:40px;
+}
+
+.card{
+    background:white;
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    margin-top:20px;
+}
+
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:20px;
+    background:#ff8bc2;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.option{
+    display:block;
+    width:80%;
+    margin:15px auto;
+    background:#8edcff;
+}
+
+.word{
+    font-size:40px;
+    color:#6a49ff;
+}
+
+.ipa{
+    font-size:25px;
+    color:#666;
+}
+
+.message{
+    font-size:22px;
+    color:#ff5f7f;
+    margin-top:20px;
+}
+
+.big{
+    font-size:80px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌈 Gender Equality Vocabulary Adventure 🌈</h1>
+
+<div class="card" id="menu">
+
+<h2>Choose Your Mission!</h2>
+
+<div class="big">🦄🌸🌟</div>
+
+<button onclick="startMeaning()">
+Meaning Challenge
+</button>
+
+<button onclick="startPronunciation()">
+Pronunciation Challenge
+</button>
+
+</div>
+
+<div class="card hidden" id="game"></div>
+
+</div>
+
+<script>
+
+const vocab = [
+{
+word:"Equality",
+meaning:"Sự bình đẳng",
+ipa:"/ɪˈkwɒləti/"
+},
+{
+word:"Opportunity",
+meaning:"Cơ hội",
+ipa:"/ˌɒpəˈtjuːnəti/"
+},
+{
+word:"Respect",
+meaning:"Sự tôn trọng",
+ipa:"/rɪˈspekt/"
+},
+{
+word:"Responsibility",
+meaning:"Trách nhiệm",
+ipa:"/rɪˌspɒnsəˈbɪləti/"
+},
+{
+word:"Stereotype",
+meaning:"Định kiến",
+ipa:"/ˈsteriətaɪp/"
+},
+{
+word:"Participate",
+meaning:"Tham gia",
+ipa:"/pɑːˈtɪsɪpeɪt/"
+},
+{
+word:"Encourage",
+meaning:"Khuyến khích",
+ipa:"/ɪnˈkʌrɪdʒ/"
+}
+];
+
+let index = 0;
+
+function startMeaning(){
+    index=0;
+    showQuestion();
+}
+
+function showQuestion(){
+
+    document.getElementById("menu").classList.add("hidden");
+    const game=document.getElementById("game");
+    game.classList.remove("hidden");
+
+    if(index>=vocab.length){
+        game.innerHTML=`
+        <h2>🎉 Mission 1 Complete! 🎉</h2>
+        <p>You finished all vocabulary meanings!</p>
+        <button onclick="location.reload()">Back Home</button>
+        `;
+        return;
+    }
+
+    let current=vocab[index];
+
+    let answers=[
+        "Sự bình đẳng",
+        "Cơ hội",
+        "Sự tôn trọng",
+        "Trách nhiệm",
+        "Định kiến",
+        "Tham gia",
+        "Khuyến khích"
+    ];
+
+    answers=answers
+        .sort(()=>Math.random()-0.5)
+        .slice(0,4);
+
+    if(!answers.includes(current.meaning)){
+        answers[0]=current.meaning;
+        answers=answers.sort(()=>Math.random()-0.5);
+    }
+
+    game.innerHTML=`
+    <h2>Meaning Challenge</h2>
+
+    <div class="big">🌸✨🧸</div>
+
+    <p>Choose the correct meaning:</p>
+
+    <div class="word">${current.word}</div>
+
+    <div id="options"></div>
+
+    <div id="message" class="message"></div>
+    `;
+
+    const box=document.getElementById("options");
+
+    answers.forEach(a=>{
+
+        const btn=document.createElement("button");
+        btn.className="option";
+        btn.innerText=a;
+
+        btn.onclick=()=>{
+
+            const msg=document.getElementById("message");
+
+            if(a===current.meaning){
+
+                msg.innerHTML=
+                "🎉 Excellent! You are amazing!";
+
+                setTimeout(()=>{
+                    index++;
+                    showQuestion();
+                },1500);
+
+            }else{
+
+                msg.innerHTML=
+                "💖 Good try! You can do better next time!";
+            }
+        };
+
+        box.appendChild(btn);
+
+    });
+
+}
+
+function startPronunciation(){
+    index=0;
+    showPronunciation();
+}
+
+function showPronunciation(){
+
+    document.getElementById("menu").classList.add("hidden");
+
+    const game=document.getElementById("game");
+    game.classList.remove("hidden");
+
+    if(index>=vocab.length){
+
+        game.innerHTML=`
+        <h2>🎉 Mission 2 Complete! 🎉</h2>
+        <p>You finished all pronunciation practice!</p>
+        <button onclick="location.reload()">Back Home</button>
+        `;
+        return;
+    }
+
+    let current=vocab[index];
+
+    game.innerHTML=`
+    <h2>Pronunciation Challenge</h2>
+
+    <div class="big">🎤🌈⭐</div>
+
+    <div class="word">${current.word}</div>
+    <div class="ipa">${current.ipa}</div>
+
+    <button onclick="startSpeech()">
+    🎤 Speak
+    </button>
+
+    <div id="result" class="message"></div>
+
+    <button id="nextBtn"
+    class="hidden"
+    onclick="nextWord()">
+    Next Word
+    </button>
+    `;
+}
+
+function similarity(a,b){
+
+    a=a.toLowerCase();
+    b=b.toLowerCase();
+
+    if(a===b) return 100;
+
+    let score=0;
+
+    for(let i=0;i<Math.min(a.length,b.length);i++){
+        if(a[i]===b[i]) score++;
+    }
+
+    return Math.round(
+        score/
+        Math.max(a.length,b.length)
+        *100
+    );
+}
+
+function startSpeech(){
+
+    const SpeechRecognition=
+    window.SpeechRecognition||
+    window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition){
+
+        alert(
+        "Speech Recognition is not supported on this browser."
+        );
+        return;
+    }
+
+    const recognition=
+    new SpeechRecognition();
+
+    recognition.lang="en-US";
+
+    recognition.start();
+
+    recognition.onresult=function(event){
+
+        let speech=
+        event.results[0][0]
+        .transcript;
+
+        let target=
+        vocab[index].word;
+
+        let percent=
+        similarity(
+            speech,
+            target
+        );
+
+        const result=
+        document.getElementById("result");
+
+        if(percent>=70){
+
+            result.innerHTML=
+            `🎉 Great Job! Accuracy: ${percent}%`;
+
+            document
+            .getElementById("nextBtn")
+            .classList.remove("hidden");
+
+        }else{
+
+            result.innerHTML=
+            `💖 Accuracy: ${percent}%<br>
+            Keep practicing!`;
+        }
+    };
+}
+
+function nextWord(){
+    index++;
+    showPronunciation();
+}
+
+</script>
+
+</body>
+</html>
